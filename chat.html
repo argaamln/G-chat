@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Discord Realtime</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+<div class="app-container">
+  <div class="sidebar">
+    <h2>Channels</h2>
+    <ul id="channel-list">
+      <li onclick="switchChannel('general')" class="active">#general</li>
+      <li onclick="switchChannel('random')">#random</li>
+    </ul>
+  </div>
+
+  <div class="chat-container">
+    <header id="channel-header">#general</header>
+    <div id="chat" class="chat-box"></div>
+    <div class="input-box">
+      <input type="text" id="message" placeholder="Tulis pesan..." required>
+      <button onclick="sendMessage()">Kirim</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

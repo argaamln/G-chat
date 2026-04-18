@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Discord - Login/Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-container">
+  <h1>Mini Discord</h1>
+  <form id="registerForm">
+    <input type="text" id="username" placeholder="Nama Pengguna" required>
+    <input type="file" id="profilePic" accept="image/*" required>
+    <button type="submit">Daftar & Masuk</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const profilePicFile = document.getElementById('profilePic').files[0];
+    
+    if(username && profilePicFile){
+        const reader = new FileReader();
+        reader.onload = function(){
+            localStorage.setItem('username', username);
+            localStorage.setItem('profilePic', reader.result);
+            window.location.href = 'chat.html';
+        };
+        reader.readAsDataURL(profilePicFile);
+    }
+});
+</script>
+</body>
+</html>
